@@ -1,0 +1,87 @@
+import React from "react";
+import {
+  Grid,
+  Card,
+  CardContent,
+  Typography,
+  Box,
+  IconButton,
+  AppBar,
+  Toolbar,
+} from "@mui/material";
+import LibraryBooksIcon from "@mui/icons-material/LibraryBooks";
+import AutorenewIcon from "@mui/icons-material/Autorenew";
+import HistoryIcon from "@mui/icons-material/History";
+import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
+import { useNavigate } from "react-router-dom";
+
+const Dashboard = () => {
+  const navigate = useNavigate();
+
+  const features = [
+    {
+      title: "Book Cataloguing",
+      icon: <LibraryBooksIcon sx={{ fontSize: 50, color: "#1976d2" }} />,
+      path: "/books",
+    },
+    {
+      title: "Issue & Return",
+      icon: <AutorenewIcon sx={{ fontSize: 50, color: "#1976d2" }} />,
+      path: "/issues",
+    },
+    {
+      title: "Borrowing History",
+      icon: <HistoryIcon sx={{ fontSize: 50, color: "#1976d2" }} />,
+      path: "/history",
+    },
+    {
+      title: "Fine Management",
+      icon: <MonetizationOnIcon sx={{ fontSize: 50, color: "#1976d2" }} />,
+      path: "/fines",
+    },
+  ];
+
+  return (
+    <Box sx={{ bgcolor: "#f4f6f8", minHeight: "100vh" }}>
+      {/* 🔹 Blue Top Bar */}
+      <AppBar position="static" sx={{ bgcolor: "#1976d2" }}>
+        <Toolbar>
+          <LibraryBooksIcon sx={{ mr: 1 }} />
+          <Typography variant="h6" sx={{ flexGrow: 1 }}>
+            Library Dashboard
+          </Typography>
+        </Toolbar>
+      </AppBar>
+
+      <Box sx={{ p: 4 }}>
+        <Grid container spacing={3}>
+          {features.map((feature) => (
+            <Grid item xs={12} sm={6} md={3} key={feature.title}>
+              <Card
+                sx={{
+                  textAlign: "center",
+                  p: 2,
+                  borderRadius: 3,
+                  boxShadow: 3,
+                  cursor: "pointer",
+                  transition: "0.3s",
+                  "&:hover": { transform: "scale(1.05)", boxShadow: 6 },
+                }}
+                onClick={() => navigate(feature.path)}
+              >
+                <CardContent>
+                  <IconButton>{feature.icon}</IconButton>
+                  <Typography variant="h6" sx={{ mt: 1 }}>
+                    {feature.title}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
+      </Box>
+    </Box>
+  );
+};
+
+export default Dashboard;

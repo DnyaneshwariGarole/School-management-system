@@ -1,0 +1,34 @@
+{
+  "name": "school-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "npm-run-all --parallel student-frontend class-frontend teacher-frontend exam-frontend parent-frontend library-frontend transport-frontend",
+
+    "student-frontend": "npm start --prefix services/student-service/frontend",
+    "class-frontend": "npm start --prefix services/class-service/frontend",
+    "teacher-frontend": "npm start --prefix services/teacher-service/frontend",
+    "exam-frontend": "npm start --prefix services/exam-service/frontend",
+
+    "parent-frontend": "npm start --prefix services/parent-service/frontend",
+    "library-frontend": "npm start --prefix services/Library-service/frontend",
+    "transport-frontend": "npm start --prefix services/transport-service/frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "npm-run-all": "^4.1.5"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^7.3.2",
+    "@mui/material": "^7.3.2",
+    "@stomp/stompjs": "^7.2.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.9.1",
+    "sockjs-client": "^1.6.1",
+    "swiper": "^10.3.1",
+    "ws": "^8.18.3"
+  }
+}

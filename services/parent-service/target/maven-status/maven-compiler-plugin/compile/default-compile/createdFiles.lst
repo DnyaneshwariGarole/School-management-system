@@ -1,0 +1,3 @@
+com\example\parentservice\controller\ParentController.class
+com\example\parent_service\ParentServiceApplication.class
+com\example\parentservice\entity\Parent.class

@@ -1,0 +1,37 @@
+{
+  "name": "school-management-system",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "npm-run-all --parallel student-backend student-frontend class-backend class-frontend teacher-backend teacher-frontend exam-backend exam-frontend",
+    "student-backend": "npm start --prefix services/student-service/backend",
+    "student-frontend": "npm start --prefix services/student-service/frontend",
+    "class-backend": "npm start --prefix services/class-service/backend",
+    "class-frontend": "npm start --prefix services/class-service/frontend",
+    "teacher-backend": "npm start --prefix services/teacher-service/backend",
+    "teacher-frontend": "npm start --prefix services/teacher-service/frontend",
+    "exam-backend": "npm start --prefix services/exam-service/backend",
+    "exam-frontend": "npm start --prefix services/exam-service/frontend",
+
+    "parent-backend": "npm start --prefix D:/JavaFile/parent-service",
+"transport-backend": "npm start --prefix D:/JavaFile/transport-service/transport-service",
+"library-backend": "npm start --prefix D:/JavaFile/LibraryService/LibraryService",
+
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "npm-run-all": "^4.1.5"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^7.3.2",
+    "@mui/material": "^7.3.2",
+    "@stomp/stompjs": "^7.2.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.9.1",
+    "sockjs-client": "^1.6.1",
+    "swiper": "^10.3.1",
+    "ws": "^8.18.3"
+  }
+}

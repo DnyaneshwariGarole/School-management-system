@@ -1,0 +1,9 @@
+{
+  "start": "set PORT=3000 && react-scripts start"
+},
+
+{
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
